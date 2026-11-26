@@ -11,6 +11,7 @@ export class Navbar {
   menu = [
     { label: 'Accueil', path: '/' },
     { label: 'Profil', path: '/profil' },
+    { label: 'Conférences', path: '/conferences' },
     { label: 'Amis', path: '/amis' },
     { label: 'Notifications', path: '/notifications' },
   ];
