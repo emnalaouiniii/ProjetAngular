@@ -10,15 +10,26 @@ describe('ConferenceDetails', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ConferenceDetails],
-      providers: [provideRouter([])], // nécessaire pour ActivatedRoute et routerLink
+      providers: [provideRouter([])], // nécessaire pour routerLink
     }).compileComponents();
 
     fixture = TestBed.createComponent(ConferenceDetails);
     component = fixture.componentInstance;
+    // input obligatoire : on lui donne une conférence de test
+    fixture.componentRef.setInput('conference', {
+      id: 1,
+      title: 'Ancienne Conference',
+      description: 'Test',
+      date: new Date(2026, 7, 15),
+      place: 'Tunis',
+      maxParticipants: 80,
+      nbParticipants: 76,
+    });
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should display the conference', () => {
+    expect(fixture.nativeElement.textContent).toContain('ANCIENNE CONFERENCE');
+    expect(component.placesRestantes()).toBe(4);
   });
 });

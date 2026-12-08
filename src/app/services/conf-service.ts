@@ -9,41 +9,41 @@ import { Conference } from '../models/conference';
 export class ConfService {
   private conferences: Conference[] = [
     {
+      // Conférence passée : elle ne doit PAS apparaître dans la liste (filtre « à venir »)
       id: 1,
+      title: 'Ancienne Conference',
+      description: 'Cette conférence est ancienne et ne doit pas être affichée.',
+      date: new Date(2026, 7, 15),
+      place: 'Tunis',
+      maxParticipants: 80,
+      nbParticipants: 76,
+    },
+    {
+      id: 2,
       title: 'Angular 21 Conference',
-      description: 'Les nouveautés d’Angular 21 : signals, zoneless et contrôle de flux natif.',
-      date: new Date(2027, 10, 15),
+      description: 'Découvrir les nouveautés d’Angular 21.',
+      date: new Date(2026, 11, 15),
       place: 'Tunis',
       maxParticipants: 100,
       nbParticipants: 75,
     },
     {
-      id: 2,
+      id: 3,
       title: 'Signals Workshop',
-      description: 'Atelier pratique sur la gestion d’état réactive avec les signals.',
-      date: new Date(2027, 10, 30),
+      description: 'Atelier pratique sur les Signals Angular.',
+      date: new Date(2026, 11, 30),
       place: 'Ariana',
       maxParticipants: 30,
-      nbParticipants: 24,
+      nbParticipants: 10,
     },
     {
-      id: 3,
+      id: 4,
       title: 'Web Conference',
       description: 'Panorama des technologies web modernes.',
-      date: new Date(2027, 10, 20),
+      date: new Date(2026, 11, 20),
       place: 'Sousse',
       maxParticipants: 50,
-      nbParticipants: 50,
-    },
-    {
-      // Conférence passée : elle ne doit PAS apparaître (filtre « à venir »)
-      id: 4,
-      title: 'TypeScript Day',
-      description: 'Édition 2025, déjà terminée.',
-      date: new Date(2025, 4, 10),
-      place: 'Monastir',
-      maxParticipants: 80,
-      nbParticipants: 80,
+      nbParticipants: 48,
     },
   ];
 

@@ -1,1 +1,8 @@
-.footer { background: #1e3a5f; color: white; text-align: center; padding: 20px; margin-top: 30px; font-weight: bold; }
+.footer {
+  background: #1a3a63;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 50px;
+  font-size: 1.2rem;
+}

@@ -1,1 +1,4 @@
-main { max-width: 1000px; margin: 24px auto; padding: 0 10px; }
+/* La zone entre la navbar et le footer, où s'affiche le <router-outlet> */
+main {
+  display: block;
+}

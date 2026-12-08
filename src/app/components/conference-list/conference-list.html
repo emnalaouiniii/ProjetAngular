@@ -26,6 +26,8 @@
             <!-- Pipe uppercase : affichage en majuscules sans modifier la donnée -->
             <h3>{{ conf.title | uppercase }}</h3>
 
+            <p>{{ conf.description }}</p>
+
             <!-- Pipe date : formatage de la date -->
             <p><strong>Date :</strong> {{ conf.date | date: 'dd/MM/yyyy' }}</p>
             <p><strong>Lieu :</strong> {{ conf.place }}</p>
@@ -43,3 +45,11 @@
     }
   </div>
 </section>
+
+<!-- Détails de la conférence cliquée (composant enfant, input()) -->
+@if (selectedConference) {
+  <app-conference-details [conference]="selectedConference" />
+}
+
+<!-- Emplacement de la child route : InscriptionConference s'affiche ici -->
+<router-outlet />

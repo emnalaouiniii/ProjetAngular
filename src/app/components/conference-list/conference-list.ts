@@ -1,13 +1,14 @@
 import { Component, inject } from '@angular/core';
 import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router, RouterOutlet } from '@angular/router';
 import { Conference } from '../../models/conference';
-import { Router } from '@angular/router';
 import { ConfService } from '../../services/conf-service';
+import { ConferenceDetails } from '../conference-details/conference-details';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe],
+  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe, RouterOutlet, ConferenceDetails],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
@@ -18,6 +19,9 @@ export class ConferenceList {
 
   // Two-way data binding avec l'input de recherche
   searchTerm = '';
+
+  // Conférence cliquée : envoyée au composant enfant ConferenceDetails
+  selectedConference: Conference | null = null;
 
   // Toutes les conférences viennent du service
   get conferences(): Conference[] {
@@ -41,14 +45,17 @@ export class ConferenceList {
     return 'btn-available';
   }
 
-  // Clic sur une carte : navigation vers /conferences/:id
+  // Clic sur une carte : affiche ses détails en bas de la liste
   showDetails(c: Conference) {
-    this.router.navigate(['/conferences', c.id]);
+    this.selectedConference = c;
   }
 
-  // Clic sur "S'inscrire" : le service ajoute +1 participant
+  // Clic sur "S'inscrire" : +1 participant puis redirection automatique
+  // vers la page de confirmation /inscription/:id/:title
   register(c: Conference, event: Event) {
     event.stopPropagation(); // ne pas déclencher le clic de la carte
-    this.confService.register(c);
+    if (this.confService.register(c)) {
+      this.router.navigate(['/inscription', c.id, c.title]);
+    }
   }
 }

@@ -1,4 +1,4 @@
-/* Carte de la section (même style que les autres composants) */
+/* Carte de la section */
 .section-card {
   background: white;
   border-left: 5px solid var(--accent);
@@ -78,11 +78,6 @@ h2 {
   color: #1a3a63;
 }
 
-.details {
-  color: #475569;
-  font-style: italic;
-}
-
 .empty {
   color: #b91c1c;
   font-style: italic;
@@ -100,14 +95,14 @@ h2 {
 }
 
 .btn-available {
-  background: #15803d; /* vert */
+  background: green;
 }
 
 .btn-low {
-  background: #d97706; /* orange */
+  background: orange;
 }
 
 .btn-full {
-  background: #c62828; /* rouge */
+  background: red;
   cursor: not-allowed;
 }

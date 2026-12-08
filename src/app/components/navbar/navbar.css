@@ -18,19 +18,3 @@
 .navbar a:hover {
   background: #eaf2fb;
 }
-
-/* Lien de la page courante (routerLinkActive) */
-.navbar a.active {
-  background: #2f6fb4;
-  color: white;
-}
-
-/* Pastille avec le nombre de conférences */
-.badge {
-  background: #0f766e;
-  color: white;
-  font-size: 12px;
-  border-radius: 999px;
-  padding: 2px 8px;
-  margin-left: 4px;
-}

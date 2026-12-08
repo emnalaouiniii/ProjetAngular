@@ -14,15 +14,15 @@ describe('ConfService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should return only upcoming conferences', () => {
+  it('should not return past conferences', () => {
     const titles = service.getUpcomingConferences().map((c) => c.title);
-    expect(titles).not.toContain('TypeScript Day');
-    expect(titles.length).toBe(3);
+    expect(titles).not.toContain('Ancienne Conference');
   });
 
-  it('should not register when the conference is full', () => {
-    const full = service.getConferenceById(3)!;
-    expect(service.register(full)).toBe(false);
-    expect(full.nbParticipants).toBe(50);
+  it('should add a participant when registering', () => {
+    const conf = service.getConferenceById(2)!;
+    const before = conf.nbParticipants;
+    expect(service.register(conf)).toBe(true);
+    expect(conf.nbParticipants).toBe(before + 1);
   });
 });

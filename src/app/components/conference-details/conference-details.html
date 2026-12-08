@@ -1,35 +1,12 @@
-<section class="details-card" id="conference">
-  @if (conference; as c) {
-    <div class="details-header">
-      <div class="icon">📌</div>
-      <div>
-        <p class="mini">Détails de la conférence</p>
-        <h2>{{ c.title | uppercase }}</h2>
-      </div>
-    </div>
+<article class="details-card">
+  <h3>{{ conference().title | uppercase }}</h3>
+  <p>{{ conference().description }}</p>
+  <p><strong>Date :</strong> {{ conference().date | date: 'dd/MM/yyyy' }}</p>
+  <p><strong>Lieu :</strong> {{ conference().place }}</p>
+  <p><strong>Places restantes :</strong> {{ placesRestantes() }}</p>
 
-    <p class="description">{{ c.description }}</p>
-
-    <div class="infos">
-      <p><strong>Date :</strong> {{ c.date | date: 'dd/MM/yyyy' }}</p>
-      <p><strong>Lieu :</strong> {{ c.place }}</p>
-      <p><strong>Participants :</strong> {{ c.nbParticipants }} / {{ c.maxParticipants }}</p>
-      <p><strong>Places restantes :</strong> {{ placesRestantes(c) }}</p>
-    </div>
-
-    <!-- Barre de remplissage : property binding sur le style -->
-    <div class="progress">
-      <div class="bar" [ngClass]="statutClass(c)" [style.width.%]="tauxRemplissage(c)"></div>
-    </div>
-    <p class="statut" [ngClass]="statutClass(c)">{{ statut(c) }} ({{ tauxRemplissage(c) }}% rempli)</p>
-
-    <div class="actions">
-      <a class="back" routerLink="/conferences">← Retour à la liste</a>
-      <button class="btn" [ngClass]="statutClass(c)" (click)="inscrire(c)">S'inscrire</button>
-    </div>
-  } @else {
-    <h2>Conférence introuvable</h2>
-    <p class="description">Aucune conférence ne correspond à l'identifiant {{ id }}.</p>
-    <a class="back" routerLink="/conferences">← Retour à la liste</a>
-  }
-</section>
+  <!-- Route paramétrée : charge InscriptionConference à la place de la page (Figure 2) -->
+  <button [routerLink]="['/inscription', conference().id, conference().title]">s'inscrire</button>
+  <!-- Child route : charge InscriptionConference en bas, sans quitter la liste (Figure 3) -->
+  <button class="blue" [routerLink]="['/conferences', 'inscription', conference().id, conference().title]">s'inscrire</button>
+</article>
